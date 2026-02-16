@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OutreachPro CRM</title>
   <style>
-    /* ── Reset & Base ── */
+    /* ── Reset & Base ─────────────────────────────────────── */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -23,6 +23,8 @@
       --white:    #ffffff;
       --red-500:  #ef4444;
       --green-500:#22c55e;
+      --orange-500:#f59e0b;
+      --purple-500:#8b5cf6;
       --sidebar-w: 220px;
     }
 
@@ -35,7 +37,7 @@
       flex-direction: column;
     }
 
-    /* ── Header ── */
+    /* ── Header ───────────────────────────────────────────── */
     .header {
       background: var(--blue-900);
       color: var(--white);
@@ -50,486 +52,1303 @@
     }
     .header h1 { font-size: 1.2rem; font-weight: 600; letter-spacing: .3px; }
     .header .date { font-size: .85rem; opacity: .85; }
-
-    /* ── Hamburger (mobile only) ── */
     .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--white);
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 4px 8px;
+      display: none; background: none; border: none;
+      color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 4px 8px;
     }
 
-    /* ── Layout ── */
-    .layout {
-      display: flex;
-      flex: 1;
-    }
+    /* ── Layout ───────────────────────────────────────────── */
+    .layout { display: flex; flex: 1; }
 
-    /* ── Sidebar ── */
+    /* ── Sidebar ──────────────────────────────────────────── */
     .sidebar {
-      width: var(--sidebar-w);
-      background: var(--white);
+      width: var(--sidebar-w); background: var(--white);
       border-right: 1px solid var(--gray-200);
-      padding: 24px 0;
-      flex-shrink: 0;
-      min-height: calc(100vh - 56px);
+      padding: 24px 0; flex-shrink: 0; min-height: calc(100vh - 56px);
     }
     .sidebar nav a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 24px;
-      color: var(--gray-600);
-      text-decoration: none;
-      font-size: .9rem;
-      transition: background .15s, color .15s;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 24px; color: var(--gray-600);
+      text-decoration: none; font-size: .9rem;
+      transition: background .15s, color .15s; cursor: pointer;
     }
-    .sidebar nav a:hover,
-    .sidebar nav a.active {
-      background: var(--blue-50);
-      color: var(--blue-700);
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: var(--blue-50); color: var(--blue-700);
     }
     .sidebar nav a .icon { font-size: 1.1rem; width: 22px; text-align: center; }
 
-    /* ── Main Content ── */
-    .main {
-      flex: 1;
-      padding: 28px 32px;
-      max-width: 960px;
-    }
+    /* ── Main Content ─────────────────────────────────────── */
+    .main { flex: 1; padding: 28px 32px; max-width: 1200px; overflow-x: hidden; }
+    .page { display: none; }
+    .page.active { display: block; }
 
-    /* ── Lead Counter Card ── */
-    .counter-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 24px;
+    /* ── Shared Components ────────────────────────────────── */
+    .card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 10px; padding: 20px 24px; margin-bottom: 20px;
     }
-    .counter-card .label { font-size: .85rem; color: var(--gray-400); }
-    .counter-card .count { font-size: 2rem; font-weight: 700; color: var(--blue-700); }
-
-    /* ── Buttons ── */
+    .card h3 { font-size: 1rem; margin-bottom: 14px; color: var(--gray-800); }
     .btn {
-      padding: 8px 18px;
-      border: none;
-      border-radius: 6px;
-      font-size: .85rem;
-      font-weight: 500;
-      cursor: pointer;
+      padding: 8px 18px; border: none; border-radius: 6px;
+      font-size: .85rem; font-weight: 500; cursor: pointer;
       transition: background .15s, transform .1s;
     }
     .btn:active { transform: scale(.97); }
     .btn-primary { background: var(--blue-700); color: var(--white); }
     .btn-primary:hover { background: var(--blue-600); }
-    .btn-danger  { background: var(--red-500); color: var(--white); }
+    .btn-danger { background: var(--red-500); color: var(--white); }
     .btn-danger:hover { opacity: .9; }
+    .btn-sm { padding: 5px 12px; font-size: .8rem; }
+    .btn-outline {
+      background: var(--white); color: var(--blue-700);
+      border: 1px solid var(--blue-700);
+    }
+    .btn-outline:hover { background: var(--blue-50); }
+    .btn-success { background: var(--green-500); color: var(--white); }
 
-    /* ── Leads Table ── */
+    .badge {
+      display: inline-block; padding: 2px 10px; border-radius: 12px;
+      font-size: .75rem; font-weight: 500;
+    }
+    .badge-blue { background: var(--blue-100); color: var(--blue-700); }
+    .badge-green { background: #dcfce7; color: #16a34a; }
+    .badge-orange { background: #fef3c7; color: #d97706; }
+    .badge-red { background: #fee2e2; color: #dc2626; }
+    .badge-purple { background: #ede9fe; color: #7c3aed; }
+    .badge-gray { background: var(--gray-100); color: var(--gray-600); }
+
+    /* ── Stats Grid (Dashboard) ───────────────────────────── */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 10px; padding: 18px 20px; text-align: center;
+    }
+    .stat-card .stat-value {
+      font-size: 2rem; font-weight: 700; color: var(--blue-700);
+    }
+    .stat-card .stat-label {
+      font-size: .78rem; color: var(--gray-400); text-transform: uppercase;
+      letter-spacing: .4px; margin-top: 2px;
+    }
+    .stat-card.orange .stat-value { color: var(--orange-500); }
+    .stat-card.green .stat-value { color: var(--green-500); }
+    .stat-card.purple .stat-value { color: var(--purple-500); }
+
+    /* ── Follow-Up Alerts ─────────────────────────────────── */
+    .followup-list { list-style: none; }
+    .followup-list li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid var(--gray-100);
+      font-size: .88rem;
+    }
+    .followup-list li:last-child { border-bottom: none; }
+    .overdue { color: var(--red-500); font-weight: 600; }
+    .due-today { color: var(--orange-500); font-weight: 600; }
+
+    /* ── Kanban Board ─────────────────────────────────────── */
+    .kanban-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+    }
+    .kanban-board {
+      display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px;
+      min-height: 300px;
+    }
+    .kanban-col {
+      min-width: 200px; flex: 1; background: var(--gray-50);
+      border-radius: 8px; padding: 12px; border: 1px solid var(--gray-200);
+    }
+    .kanban-col-header {
+      font-size: .78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .5px; color: var(--gray-600); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .kanban-col-header .col-count {
+      background: var(--gray-200); color: var(--gray-600);
+      border-radius: 10px; padding: 1px 8px; font-size: .72rem;
+    }
+    .kanban-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;
+      cursor: pointer; transition: box-shadow .15s;
+    }
+    .kanban-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .kanban-card .kc-biz { font-weight: 600; font-size: .88rem; }
+    .kanban-card .kc-contact { font-size: .8rem; color: var(--gray-400); }
+    .kanban-card .kc-meta {
+      display: flex; align-items: center; gap: 6px; margin-top: 6px;
+      font-size: .75rem; color: var(--gray-400);
+    }
+
+    /* ── Tables ───────────────────────────────────────────── */
     .table-wrap {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 10px;
-      overflow-x: auto;
-      margin-bottom: 28px;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 10px; overflow-x: auto; margin-bottom: 20px;
     }
     table { width: 100%; border-collapse: collapse; }
     th {
-      text-align: left;
-      padding: 12px 16px;
-      font-size: .75rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      color: var(--gray-400);
-      border-bottom: 1px solid var(--gray-200);
+      text-align: left; padding: 12px 16px; font-size: .75rem;
+      text-transform: uppercase; letter-spacing: .5px;
+      color: var(--gray-400); border-bottom: 1px solid var(--gray-200);
       background: var(--gray-50);
     }
     td {
-      padding: 12px 16px;
-      font-size: .88rem;
+      padding: 12px 16px; font-size: .88rem;
       border-bottom: 1px solid var(--gray-100);
     }
     tr:last-child td { border-bottom: none; }
     .empty-msg {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--gray-400);
-      font-size: .9rem;
+      text-align: center; padding: 40px 16px;
+      color: var(--gray-400); font-size: .9rem;
     }
-
-    /* Status dropdown styling */
     .status-select {
-      padding: 4px 8px;
-      border: 1px solid var(--gray-200);
-      border-radius: 4px;
-      font-size: .82rem;
-      background: var(--white);
-      cursor: pointer;
+      padding: 4px 8px; border: 1px solid var(--gray-200);
+      border-radius: 4px; font-size: .82rem;
+      background: var(--white); cursor: pointer;
     }
+    .btn-icon {
+      background: none; border: none; color: var(--gray-400);
+      cursor: pointer; font-size: 1rem; padding: 2px 6px; border-radius: 4px;
+    }
+    .btn-icon:hover { color: var(--blue-700); background: var(--gray-100); }
+    .btn-icon.danger:hover { color: var(--red-500); }
 
-    /* Delete button in table */
-    .btn-delete {
-      background: none;
-      border: none;
-      color: var(--gray-400);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .btn-delete:hover { color: var(--red-500); background: var(--gray-100); }
-
-    /* ── Quick-Add Form ── */
-    .form-section {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 10px;
-      padding: 24px;
-    }
-    .form-section h3 {
-      font-size: 1rem;
-      margin-bottom: 16px;
-      color: var(--gray-800);
-    }
+    /* ── Forms ────────────────────────────────────────────── */
     .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
     }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label {
-      font-size: .78rem;
-      font-weight: 500;
-      color: var(--gray-600);
-      text-transform: uppercase;
-      letter-spacing: .4px;
+      font-size: .78rem; font-weight: 500; color: var(--gray-600);
+      text-transform: uppercase; letter-spacing: .4px;
     }
-    .form-group input,
-    .form-group textarea {
-      padding: 8px 12px;
-      border: 1px solid var(--gray-200);
-      border-radius: 6px;
-      font-size: .88rem;
-      font-family: inherit;
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 8px 12px; border: 1px solid var(--gray-200);
+      border-radius: 6px; font-size: .88rem; font-family: inherit;
       transition: border-color .15s;
     }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--blue-600);
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--blue-600);
       box-shadow: 0 0 0 3px rgba(59,130,246,.15);
     }
     .form-group textarea { resize: vertical; min-height: 60px; }
-    .form-actions {
-      margin-top: 16px;
-      display: flex;
-      gap: 10px;
+    .form-actions { margin-top: 16px; display: flex; gap: 10px; }
+    .opt-label { font-weight: 400; text-transform: none; }
+
+    /* ── Modal ────────────────────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 12px;
+      width: 90%; max-width: 640px; max-height: 85vh;
+      overflow-y: auto; padding: 28px; position: relative;
+    }
+    .modal h2 { font-size: 1.1rem; margin-bottom: 18px; }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none; font-size: 1.3rem;
+      color: var(--gray-400); cursor: pointer;
+    }
+    .modal-close:hover { color: var(--gray-800); }
+
+    /* ── Outreach Log (inside modal) ──────────────────────── */
+    .outreach-log { margin-top: 18px; }
+    .outreach-entry {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid var(--gray-100);
+      font-size: .85rem;
+    }
+    .outreach-entry:last-child { border-bottom: none; }
+    .outreach-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--blue-700); margin-top: 6px; flex-shrink: 0;
     }
 
-    /* ── Mobile Responsive ── */
+    /* ── Templates ────────────────────────────────────────── */
+    .template-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 8px; padding: 16px; margin-bottom: 12px;
+    }
+    .template-card h4 { font-size: .92rem; margin-bottom: 6px; }
+    .template-card .tpl-subject {
+      font-size: .82rem; color: var(--gray-600); margin-bottom: 8px;
+    }
+    .template-card .tpl-body {
+      font-size: .84rem; color: var(--gray-600);
+      white-space: pre-wrap; background: var(--gray-50);
+      padding: 10px; border-radius: 6px; margin-bottom: 10px;
+      max-height: 120px; overflow-y: auto;
+    }
+    .template-actions { display: flex; gap: 8px; }
+    .copied-toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--green-500); color: var(--white);
+      padding: 10px 20px; border-radius: 8px; font-size: .88rem;
+      z-index: 300; display: none;
+    }
+    .copied-toast.show { display: block; }
+
+    /* ── Invoicing ────────────────────────────────────────── */
+    .invoice-preview {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 10px; padding: 32px; margin-top: 20px;
+    }
+    .invoice-preview h2 { font-size: 1.3rem; margin-bottom: 4px; }
+    .invoice-header {
+      display: flex; justify-content: space-between; margin-bottom: 24px;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .inv-table th {
+      background: var(--blue-900); color: var(--white);
+      padding: 10px 14px; text-transform: none; letter-spacing: 0;
+      font-size: .85rem;
+    }
+    .inv-table td { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); }
+    .inv-total {
+      text-align: right; font-size: 1.2rem; font-weight: 700;
+      color: var(--blue-700); margin-top: 8px;
+    }
+
+    /* ── CSV Import ───────────────────────────────────────── */
+    .csv-dropzone {
+      border: 2px dashed var(--gray-200); border-radius: 10px;
+      padding: 32px; text-align: center; color: var(--gray-400);
+      cursor: pointer; transition: border-color .2s, background .2s;
+    }
+    .csv-dropzone:hover, .csv-dropzone.dragover {
+      border-color: var(--blue-600); background: var(--blue-50);
+    }
+    .csv-dropzone input { display: none; }
+
+    /* ── Mobile ───────────────────────────────────────────── */
     @media (max-width: 768px) {
       .hamburger { display: block; }
-
       .sidebar {
-        position: fixed;
-        top: 56px;
-        left: 0;
-        bottom: 0;
-        z-index: 90;
-        transform: translateX(-100%);
+        position: fixed; top: 56px; left: 0; bottom: 0;
+        z-index: 90; transform: translateX(-100%);
         transition: transform .25s ease;
         box-shadow: 2px 0 12px rgba(0,0,0,.1);
       }
       .sidebar.open { transform: translateX(0); }
-
-      /* Overlay behind sidebar when open */
       .sidebar-overlay {
-        display: none;
-        position: fixed;
-        inset: 56px 0 0 0;
-        background: rgba(0,0,0,.3);
-        z-index: 80;
+        display: none; position: fixed; inset: 56px 0 0 0;
+        background: rgba(0,0,0,.3); z-index: 80;
       }
       .sidebar-overlay.show { display: block; }
-
       .main { padding: 20px 16px; }
       .form-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .kanban-board { flex-direction: column; }
+      .kanban-col { min-width: unset; }
+    }
+
+    /* ── Print (for invoices) ─────────────────────────────── */
+    @media print {
+      body * { visibility: hidden; }
+      .invoice-preview, .invoice-preview * { visibility: visible; }
+      .invoice-preview { position: absolute; left: 0; top: 0; width: 100%; border: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ── Header ── -->
-  <header class="header">
-    <div style="display:flex;align-items:center;gap:12px;">
-      <button class="hamburger" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
-      <h1>OutreachPro CRM</h1>
-    </div>
-    <span class="date" id="todayDate"></span>
-  </header>
+<!-- ── Header ──────────────────────────────────────────── -->
+<header class="header">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="hamburger" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+    <h1>OutreachPro CRM</h1>
+  </div>
+  <span class="date" id="todayDate"></span>
+</header>
 
-  <!-- Mobile overlay (closes sidebar when tapped) -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <div class="layout">
+<div class="layout">
 
-    <!-- ── Sidebar ── -->
-    <aside class="sidebar" id="sidebar">
-      <nav>
-        <a href="#" class="active"><span class="icon">&#9633;</span> Dashboard</a>
-        <a href="#"><span class="icon">&#9734;</span> Leads</a>
-        <a href="#"><span class="icon">&#9993;</span> Outreach</a>
-        <a href="#"><span class="icon">&#36;</span> Invoicing</a>
-      </nav>
-    </aside>
+  <!-- ── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <a data-page="dashboard" class="active"><span class="icon">&#9633;</span> Dashboard</a>
+      <a data-page="leads"><span class="icon">&#9734;</span> Leads</a>
+      <a data-page="outreach"><span class="icon">&#9993;</span> Outreach</a>
+      <a data-page="invoicing"><span class="icon">&#36;</span> Invoicing</a>
+    </nav>
+  </aside>
 
-    <!-- ── Main Area ── -->
-    <main class="main">
+  <!-- ── Main Area ───────────────────────────────────────── -->
+  <main class="main">
 
-      <!-- Lead Counter -->
-      <div class="counter-card">
-        <div>
-          <div class="label">New Leads</div>
-          <div class="count" id="leadCount">0</div>
+    <!-- ============================================== -->
+    <!--  PAGE: DASHBOARD                               -->
+    <!-- ============================================== -->
+    <section id="page-dashboard" class="page active">
+
+      <!-- Stats cards — show key metrics at a glance -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Leads</div>
         </div>
-        <button class="btn btn-primary" id="scrollToForm">+ Add Lead</button>
+        <div class="stat-card orange">
+          <div class="stat-value" id="stat-prospect">0</div>
+          <div class="stat-label">Prospects</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-value" id="stat-won">0</div>
+          <div class="stat-label">Closed Won</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-value" id="stat-revenue">$0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
       </div>
 
-      <!-- Leads Table -->
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Business</th>
-              <th>Status</th>
-              <th>Last Contact</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="leadsBody">
-            <!-- Rows injected by JS -->
-          </tbody>
-        </table>
-        <div class="empty-msg" id="emptyMsg">No leads yet — add one below.</div>
+      <!-- Conversion funnel bar -->
+      <div class="card">
+        <h3>Pipeline Breakdown</h3>
+        <div id="pipelineChart" style="display:flex;gap:4px;height:32px;border-radius:6px;overflow:hidden;margin-top:8px;"></div>
+        <div id="pipelineLegend" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.8rem;color:var(--gray-600);"></div>
       </div>
 
-      <!-- Quick-Add Form -->
-      <div class="form-section" id="formSection">
-        <h3>Quick-Add Lead</h3>
+      <!-- Follow-up reminders — shows overdue and due-today leads -->
+      <div class="card">
+        <h3>Follow-Up Reminders</h3>
+        <ul class="followup-list" id="followupList">
+          <li class="empty-msg">No follow-ups scheduled.</li>
+        </ul>
+      </div>
+
+      <!-- Recent outreach activity log -->
+      <div class="card">
+        <h3>Recent Activity</h3>
+        <div id="recentActivity" class="outreach-log">
+          <div class="empty-msg">No outreach activity yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!--  PAGE: LEADS (Kanban + Quick-Add + CSV Import) -->
+    <!-- ============================================== -->
+    <section id="page-leads" class="page">
+
+      <div class="kanban-toolbar">
+        <h2 style="font-size:1.1rem;">Lead Pipeline</h2>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-outline" onclick="toggleCSVImport()">Import CSV</button>
+          <button class="btn btn-sm btn-primary" onclick="openLeadForm()">+ Add Lead</button>
+        </div>
+      </div>
+
+      <!-- CSV Import drop-zone (hidden by default) -->
+      <div id="csvSection" class="card" style="display:none;">
+        <h3>Import Leads from CSV</h3>
+        <p style="font-size:.84rem;color:var(--gray-400);margin-bottom:12px;">
+          CSV should have headers: <strong>business, contact, email, phone, notes, industry</strong> (order doesn't matter).
+        </p>
+        <div class="csv-dropzone" id="csvDropzone">
+          <input type="file" id="csvFile" accept=".csv">
+          <p>Drop a .csv file here or click to browse</p>
+        </div>
+        <div id="csvPreview" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Kanban pipeline columns -->
+      <div class="kanban-board" id="kanbanBoard"></div>
+
+      <!-- Quick-Add Lead Form -->
+      <div class="card" id="leadFormCard">
+        <h3 id="leadFormTitle">Quick-Add Lead</h3>
         <form id="leadForm">
+          <input type="hidden" id="editLeadId" value="">
           <div class="form-grid">
             <div class="form-group">
-              <label for="bizName">Business Name *</label>
-              <input type="text" id="bizName" required>
+              <label>Business Name *</label>
+              <input type="text" id="f-business" required>
             </div>
             <div class="form-group">
-              <label for="contactName">Contact Name *</label>
-              <input type="text" id="contactName" required>
+              <label>Contact Name *</label>
+              <input type="text" id="f-contact" required>
             </div>
             <div class="form-group">
-              <label for="email">Email *</label>
-              <input type="email" id="email" required>
+              <label>Email *</label>
+              <input type="email" id="f-email" required>
             </div>
             <div class="form-group">
-              <label for="phone">Phone <span style="font-weight:400;text-transform:none;">(optional)</span></label>
-              <input type="tel" id="phone">
+              <label>Phone <span class="opt-label">(optional)</span></label>
+              <input type="tel" id="f-phone">
+            </div>
+            <div class="form-group">
+              <label>Industry</label>
+              <input type="text" id="f-industry" placeholder="e.g. Restaurant, Plumber">
+            </div>
+            <div class="form-group">
+              <label>Google Maps Link</label>
+              <input type="url" id="f-maps" placeholder="https://maps.google.com/...">
+            </div>
+            <div class="form-group">
+              <label>Online Presence</label>
+              <select id="f-presence">
+                <option value="none">None</option>
+                <option value="facebook">Facebook Page</option>
+                <option value="yelp">Yelp Listing</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Has Website?</label>
+              <select id="f-hasWebsite">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Follow-Up Date</label>
+              <input type="date" id="f-followup">
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="f-status">
+                <option>Prospect</option>
+                <option>Contacted</option>
+                <option>Demo Scheduled</option>
+                <option>Proposal Sent</option>
+                <option>Closed Won</option>
+                <option>Closed Lost</option>
+              </select>
             </div>
             <div class="form-group full">
-              <label for="notes">Notes</label>
-              <textarea id="notes" placeholder="Any additional details..."></textarea>
+              <label>Notes</label>
+              <textarea id="f-notes" placeholder="Any additional details..."></textarea>
             </div>
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Save Lead</button>
-            <button type="reset" class="btn" style="background:var(--gray-100);">Clear</button>
+            <button type="submit" class="btn btn-primary" id="leadFormSubmitBtn">Save Lead</button>
+            <button type="button" class="btn" style="background:var(--gray-100);" onclick="resetLeadForm()">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!--  PAGE: OUTREACH TEMPLATES                      -->
+    <!-- ============================================== -->
+    <section id="page-outreach" class="page">
+      <div class="kanban-toolbar">
+        <h2 style="font-size:1.1rem;">Outreach Templates</h2>
+        <button class="btn btn-sm btn-primary" onclick="openTemplateForm()">+ New Template</button>
+      </div>
+
+      <!-- Template form (hidden by default) -->
+      <div class="card" id="templateFormCard" style="display:none;">
+        <h3 id="tplFormTitle">New Template</h3>
+        <form id="templateForm">
+          <input type="hidden" id="editTplId" value="">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Template Name *</label>
+              <input type="text" id="tpl-name" required placeholder="e.g. Initial Cold Outreach">
+            </div>
+            <div class="form-group full">
+              <label>Subject Line</label>
+              <input type="text" id="tpl-subject" placeholder="e.g. Quick question about your business">
+            </div>
+            <div class="form-group full">
+              <label>Message Body *</label>
+              <textarea id="tpl-body" required style="min-height:120px;"
+                placeholder="Hi [Name],&#10;&#10;I noticed [Business] doesn't have a website yet...&#10;&#10;Use [Name], [Business], [Email] as placeholders."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Template</button>
+            <button type="button" class="btn" style="background:var(--gray-100);" onclick="closeTemplateForm()">Cancel</button>
           </div>
         </form>
       </div>
 
-    </main>
+      <div id="templateList"></div>
+
+      <!-- Default empty state -->
+      <div class="empty-msg" id="tplEmpty">No templates yet. Create one to speed up your outreach.</div>
+    </section>
+
+    <!-- ============================================== -->
+    <!--  PAGE: INVOICING                               -->
+    <!-- ============================================== -->
+    <section id="page-invoicing" class="page">
+      <div class="kanban-toolbar">
+        <h2 style="font-size:1.1rem;">Invoices</h2>
+        <button class="btn btn-sm btn-primary" onclick="openInvoiceForm()">+ New Invoice</button>
+      </div>
+
+      <!-- Invoice form -->
+      <div class="card" id="invoiceFormCard" style="display:none;">
+        <h3>Create Invoice</h3>
+        <form id="invoiceForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Client (Lead)</label>
+              <select id="inv-lead"></select>
+            </div>
+            <div class="form-group">
+              <label>Invoice Date</label>
+              <input type="date" id="inv-date">
+            </div>
+          </div>
+          <!-- Line items -->
+          <div style="margin-top:14px;">
+            <label style="font-size:.78rem;font-weight:500;color:var(--gray-600);text-transform:uppercase;letter-spacing:.4px;">Line Items</label>
+            <div id="invoiceLines" style="margin-top:8px;"></div>
+            <button type="button" class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="addInvoiceLine()">+ Add Line</button>
+          </div>
+          <div class="form-actions" style="margin-top:16px;">
+            <button type="submit" class="btn btn-primary">Save Invoice</button>
+            <button type="button" class="btn" style="background:var(--gray-100);" onclick="closeInvoiceForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Invoice list table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Client</th><th>Date</th><th>Total</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="invoiceTableBody"></tbody>
+        </table>
+        <div class="empty-msg" id="invEmpty">No invoices yet.</div>
+      </div>
+
+      <!-- Invoice preview (for viewing/printing) -->
+      <div id="invoicePreviewWrap" style="display:none;"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── Lead Detail Modal ─────────────────────────────── -->
+<div class="modal-overlay" id="leadModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h2 id="modal-title">Lead Details</h2>
+    <div id="modal-body"></div>
   </div>
+</div>
 
-  <script>
-    // ============================================================
-    //  STORAGE KEY — all leads live under this localStorage key
-    // ============================================================
-    const STORAGE_KEY = 'outreachpro_leads';
+<!-- ── Toast Notification ────────────────────────────── -->
+<div class="copied-toast" id="toast"></div>
 
-    // ============================================================
-    //  getLeads / saveLeads — read & write the leads array
-    //  to localStorage so data persists across page refreshes.
-    // ============================================================
-    function getLeads() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
+<script>
+// ================================================================
+//  STORAGE — separate keys for leads, templates, invoices
+// ================================================================
+const KEYS = {
+  leads:     'outreachpro_leads',
+  templates: 'outreachpro_templates',
+  invoices:  'outreachpro_invoices'
+};
+
+function load(key)  { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } }
+function save(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+// Pipeline stage definitions used across kanban, forms, and stats
+const STAGES = ['Prospect','Contacted','Demo Scheduled','Proposal Sent','Closed Won','Closed Lost'];
+const STAGE_COLORS = {
+  'Prospect':'badge-blue','Contacted':'badge-orange','Demo Scheduled':'badge-purple',
+  'Proposal Sent':'badge-gray','Closed Won':'badge-green','Closed Lost':'badge-red'
+};
+const BAR_COLORS = {
+  'Prospect':'#3b82f6','Contacted':'#f59e0b','Demo Scheduled':'#8b5cf6',
+  'Proposal Sent':'#9ca3af','Closed Won':'#22c55e','Closed Lost':'#ef4444'
+};
+
+// ================================================================
+//  UTILITY HELPERS
+// ================================================================
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+/** Show a small toast notification at bottom-right */
+function toast(msg, ms=2000) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), ms);
+}
+
+// ================================================================
+//  HEADER DATE
+// ================================================================
+document.getElementById('todayDate').textContent =
+  new Date().toLocaleDateString('en-US',{ weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+// ================================================================
+//  NAVIGATION — switch between pages when sidebar links are clicked
+// ================================================================
+document.querySelectorAll('.sidebar nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('.sidebar nav a.active')?.classList.remove('active');
+    link.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + link.dataset.page).classList.add('active');
+    // Close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+    // Refresh the target page data
+    renderAll();
+  });
+});
+
+// Mobile menu toggle
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+});
+document.getElementById('sidebarOverlay').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+});
+
+// ================================================================
+//  DASHBOARD — render stats, pipeline chart, follow-ups, activity
+// ================================================================
+function renderDashboard() {
+  const leads = load(KEYS.leads);
+  const invoices = load(KEYS.invoices);
+
+  // Stat cards
+  document.getElementById('stat-total').textContent = leads.length;
+  document.getElementById('stat-prospect').textContent = leads.filter(l => l.status === 'Prospect').length;
+  document.getElementById('stat-won').textContent = leads.filter(l => l.status === 'Closed Won').length;
+
+  // Total revenue from paid invoices
+  const revenue = invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + (i.total || 0), 0);
+  document.getElementById('stat-revenue').textContent = '$' + revenue.toLocaleString();
+
+  // Pipeline breakdown horizontal bar
+  const chart = document.getElementById('pipelineChart');
+  const legend = document.getElementById('pipelineLegend');
+  chart.innerHTML = ''; legend.innerHTML = '';
+  if (leads.length) {
+    STAGES.forEach(s => {
+      const count = leads.filter(l => l.status === s).length;
+      if (count === 0) return;
+      const pct = (count / leads.length * 100);
+      const bar = document.createElement('div');
+      bar.style.cssText = `flex:${pct};background:${BAR_COLORS[s]};border-radius:3px;`;
+      bar.title = `${s}: ${count}`;
+      chart.appendChild(bar);
+      legend.innerHTML += `<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${BAR_COLORS[s]};margin-right:4px;"></span>${s}: ${count}</span>`;
+    });
+  } else {
+    chart.innerHTML = '<div style="flex:1;background:var(--gray-100);border-radius:3px;"></div>';
+    legend.innerHTML = '<span style="color:var(--gray-400);">No leads yet</span>';
+  }
+
+  // Follow-up reminders — find leads with follow-up dates
+  const today = todayStr();
+  const followups = leads
+    .filter(l => l.followUp)
+    .map(l => ({ ...l, daysUntil: Math.ceil((new Date(l.followUp) - new Date(today)) / 86400000) }))
+    .sort((a, b) => a.daysUntil - b.daysUntil);
+
+  const fList = document.getElementById('followupList');
+  if (followups.length === 0) {
+    fList.innerHTML = '<li class="empty-msg">No follow-ups scheduled.</li>';
+  } else {
+    fList.innerHTML = followups.map(f => {
+      let cls = '';
+      let label = f.followUp;
+      if (f.daysUntil < 0) { cls = 'overdue'; label = `Overdue (${f.followUp})`; }
+      else if (f.daysUntil === 0) { cls = 'due-today'; label = 'Due Today'; }
+      else { label = `${f.followUp} (in ${f.daysUntil}d)`; }
+      return `<li>
+        <span><strong>${esc(f.business)}</strong> — ${esc(f.contact)}</span>
+        <span class="${cls}">${label}</span>
+      </li>`;
+    }).join('');
+  }
+
+  // Recent activity — gather all outreach entries across all leads, show latest 10
+  const activities = [];
+  leads.forEach(l => {
+    (l.outreach || []).forEach(o => {
+      activities.push({ ...o, business: l.business, contact: l.contact });
+    });
+  });
+  activities.sort((a, b) => b.date.localeCompare(a.date));
+
+  const actDiv = document.getElementById('recentActivity');
+  if (activities.length === 0) {
+    actDiv.innerHTML = '<div class="empty-msg">No outreach activity yet.</div>';
+  } else {
+    actDiv.innerHTML = activities.slice(0, 10).map(a =>
+      `<div class="outreach-entry">
+        <div class="outreach-dot"></div>
+        <div><strong>${esc(a.business)}</strong> — ${esc(a.type)} on ${a.date}${a.note ? '<br><span style="color:var(--gray-400);">' + esc(a.note) + '</span>' : ''}</div>
+      </div>`
+    ).join('');
+  }
+}
+
+// ================================================================
+//  LEADS — Kanban board rendering
+// ================================================================
+function renderKanban() {
+  const leads = load(KEYS.leads);
+  const board = document.getElementById('kanbanBoard');
+  board.innerHTML = STAGES.map(stage => {
+    const cards = leads.filter(l => l.status === stage);
+    return `<div class="kanban-col">
+      <div class="kanban-col-header">
+        <span>${stage}</span>
+        <span class="col-count">${cards.length}</span>
+      </div>
+      ${cards.length === 0 ? '<div style="color:var(--gray-400);font-size:.8rem;text-align:center;padding:20px 0;">Empty</div>' : ''}
+      ${cards.map(c => `
+        <div class="kanban-card" onclick="openLeadDetail('${c.id}')">
+          <div class="kc-biz">${esc(c.business)}</div>
+          <div class="kc-contact">${esc(c.contact)}</div>
+          <div class="kc-meta">
+            ${c.hasWebsite === 'no' ? '<span class="badge badge-red" style="font-size:.68rem;">No Website</span>' : ''}
+            ${c.followUp ? '<span>&#128197; ' + c.followUp + '</span>' : ''}
+            ${c.industry ? '<span>' + esc(c.industry) + '</span>' : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  }).join('');
+}
+
+// ================================================================
+//  LEAD FORM — add or edit a lead
+// ================================================================
+function openLeadForm(id) {
+  const card = document.getElementById('leadFormCard');
+  card.style.display = 'block';
+  if (id) {
+    // Edit mode: populate form with existing lead data
+    const lead = load(KEYS.leads).find(l => l.id === id);
+    if (!lead) return;
+    document.getElementById('editLeadId').value = id;
+    document.getElementById('leadFormTitle').textContent = 'Edit Lead';
+    document.getElementById('leadFormSubmitBtn').textContent = 'Update Lead';
+    document.getElementById('f-business').value = lead.business || '';
+    document.getElementById('f-contact').value = lead.contact || '';
+    document.getElementById('f-email').value = lead.email || '';
+    document.getElementById('f-phone').value = lead.phone || '';
+    document.getElementById('f-industry').value = lead.industry || '';
+    document.getElementById('f-maps').value = lead.mapsLink || '';
+    document.getElementById('f-presence').value = lead.presence || 'none';
+    document.getElementById('f-hasWebsite').value = lead.hasWebsite || 'no';
+    document.getElementById('f-followup').value = lead.followUp || '';
+    document.getElementById('f-status').value = lead.status || 'Prospect';
+    document.getElementById('f-notes').value = lead.notes || '';
+  } else {
+    resetLeadForm();
+  }
+  card.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetLeadForm() {
+  document.getElementById('leadForm').reset();
+  document.getElementById('editLeadId').value = '';
+  document.getElementById('leadFormTitle').textContent = 'Quick-Add Lead';
+  document.getElementById('leadFormSubmitBtn').textContent = 'Save Lead';
+}
+
+// Handle lead form submission (create or update)
+document.getElementById('leadForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const leads = load(KEYS.leads);
+  const editId = document.getElementById('editLeadId').value;
+  const data = {
+    business:    document.getElementById('f-business').value.trim(),
+    contact:     document.getElementById('f-contact').value.trim(),
+    email:       document.getElementById('f-email').value.trim(),
+    phone:       document.getElementById('f-phone').value.trim(),
+    industry:    document.getElementById('f-industry').value.trim(),
+    mapsLink:    document.getElementById('f-maps').value.trim(),
+    presence:    document.getElementById('f-presence').value,
+    hasWebsite:  document.getElementById('f-hasWebsite').value,
+    followUp:    document.getElementById('f-followup').value,
+    status:      document.getElementById('f-status').value,
+    notes:       document.getElementById('f-notes').value.trim(),
+    lastContact: todayStr()
+  };
+
+  if (editId) {
+    // Update existing lead, preserving id, outreach log, and createdAt
+    const idx = leads.findIndex(l => l.id === editId);
+    if (idx !== -1) {
+      leads[idx] = { ...leads[idx], ...data };
+      toast('Lead updated!');
+    }
+  } else {
+    // Create new lead with unique ID and empty outreach log
+    data.id = uid();
+    data.outreach = [];
+    data.createdAt = todayStr();
+    leads.push(data);
+    toast('Lead added!');
+  }
+
+  save(KEYS.leads, leads);
+  resetLeadForm();
+  renderAll();
+});
+
+// ================================================================
+//  LEAD DETAIL MODAL — view full details + outreach log
+// ================================================================
+function openLeadDetail(id) {
+  const leads = load(KEYS.leads);
+  const lead = leads.find(l => l.id === id);
+  if (!lead) return;
+
+  document.getElementById('modal-title').textContent = lead.business;
+
+  // Build detail view with all fields, status changer, outreach log, and log entry form
+  let html = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.88rem;margin-bottom:16px;">
+      <div><strong>Contact:</strong> ${esc(lead.contact)}</div>
+      <div><strong>Email:</strong> ${esc(lead.email)}</div>
+      <div><strong>Phone:</strong> ${esc(lead.phone || '—')}</div>
+      <div><strong>Industry:</strong> ${esc(lead.industry || '—')}</div>
+      <div><strong>Online Presence:</strong> ${esc(lead.presence || 'none')}</div>
+      <div><strong>Has Website:</strong> ${lead.hasWebsite === 'yes' ? 'Yes' : 'No'}</div>
+      ${lead.mapsLink ? `<div style="grid-column:1/-1;"><strong>Maps:</strong> <a href="${esc(lead.mapsLink)}" target="_blank" rel="noopener">${esc(lead.mapsLink)}</a></div>` : ''}
+      ${lead.notes ? `<div style="grid-column:1/-1;"><strong>Notes:</strong> ${esc(lead.notes)}</div>` : ''}
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <strong style="font-size:.85rem;">Status:</strong>
+      <select class="status-select" onchange="changeLeadStatus('${lead.id}',this.value)">
+        ${STAGES.map(s => `<option ${lead.status===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <strong style="font-size:.85rem;margin-left:auto;">Follow-Up:</strong>
+      <input type="date" value="${lead.followUp||''}" style="padding:4px 8px;border:1px solid var(--gray-200);border-radius:4px;font-size:.82rem;"
+             onchange="changeLeadFollowUp('${lead.id}',this.value)">
+    </div>
+    <div style="display:flex;gap:8px;margin:14px 0 10px;">
+      <button class="btn btn-sm btn-outline" onclick="openLeadForm('${lead.id}');closeModal();">Edit</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteLead('${lead.id}')">Delete</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--gray-200);margin:14px 0;">
+    <h3 style="font-size:.95rem;margin-bottom:10px;">Outreach Log</h3>
+    <!-- Form to quickly add an outreach entry -->
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <select id="ol-type" style="padding:6px 10px;border:1px solid var(--gray-200);border-radius:6px;font-size:.84rem;">
+        <option>Call</option><option>Email</option><option>Walk-In</option><option>DM</option>
+      </select>
+      <input id="ol-note" placeholder="Note (optional)" style="flex:1;min-width:150px;padding:6px 10px;border:1px solid var(--gray-200);border-radius:6px;font-size:.84rem;">
+      <button class="btn btn-sm btn-primary" onclick="addOutreach('${lead.id}')">Log</button>
+    </div>
+    <div class="outreach-log">`;
+
+  if (!lead.outreach || lead.outreach.length === 0) {
+    html += '<div class="empty-msg">No outreach logged yet.</div>';
+  } else {
+    // Show entries newest-first
+    [...lead.outreach].reverse().forEach(o => {
+      html += `<div class="outreach-entry">
+        <div class="outreach-dot"></div>
+        <div><strong>${esc(o.type)}</strong> — ${o.date}${o.note ? '<br><span style="color:var(--gray-400);">' + esc(o.note) + '</span>' : ''}</div>
+      </div>`;
+    });
+  }
+  html += '</div>';
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('leadModal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('leadModal').classList.remove('open'); }
+document.getElementById('leadModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+/** Change a lead's status from the detail modal */
+function changeLeadStatus(id, status) {
+  const leads = load(KEYS.leads);
+  const lead = leads.find(l => l.id === id);
+  if (lead) { lead.status = status; lead.lastContact = todayStr(); save(KEYS.leads, leads); renderAll(); }
+}
+
+/** Change a lead's follow-up date from the detail modal */
+function changeLeadFollowUp(id, date) {
+  const leads = load(KEYS.leads);
+  const lead = leads.find(l => l.id === id);
+  if (lead) { lead.followUp = date; save(KEYS.leads, leads); renderAll(); }
+}
+
+/** Delete a lead after confirmation */
+function deleteLead(id) {
+  if (!confirm('Delete this lead?')) return;
+  let leads = load(KEYS.leads);
+  leads = leads.filter(l => l.id !== id);
+  save(KEYS.leads, leads);
+  closeModal();
+  renderAll();
+  toast('Lead deleted');
+}
+
+/** Add an outreach log entry (call, email, walk-in, DM) to a lead */
+function addOutreach(id) {
+  const leads = load(KEYS.leads);
+  const lead = leads.find(l => l.id === id);
+  if (!lead) return;
+  if (!lead.outreach) lead.outreach = [];
+  lead.outreach.push({
+    type: document.getElementById('ol-type').value,
+    note: document.getElementById('ol-note').value.trim(),
+    date: todayStr()
+  });
+  lead.lastContact = todayStr();
+  save(KEYS.leads, leads);
+  openLeadDetail(id); // Refresh modal
+  renderAll();
+  toast('Outreach logged!');
+}
+
+// ================================================================
+//  CSV IMPORT — parse CSV file and bulk-add leads
+// ================================================================
+function toggleCSVImport() {
+  const s = document.getElementById('csvSection');
+  s.style.display = s.style.display === 'none' ? 'block' : 'none';
+}
+
+// Handle click on dropzone to trigger file input
+document.getElementById('csvDropzone').addEventListener('click', () => {
+  document.getElementById('csvFile').click();
+});
+
+// Handle drag-and-drop styling
+const dz = document.getElementById('csvDropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  if (e.dataTransfer.files.length) processCSV(e.dataTransfer.files[0]);
+});
+document.getElementById('csvFile').addEventListener('change', e => {
+  if (e.target.files.length) processCSV(e.target.files[0]);
+});
+
+/** Parse a CSV file, map columns to lead fields, and add to storage */
+function processCSV(file) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const lines = e.target.result.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length < 2) { toast('CSV has no data rows'); return; }
+
+    // Parse header row to find column indices
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/['"]/g, ''));
+    const rows = lines.slice(1);
+    const leads = load(KEYS.leads);
+    let added = 0;
+
+    rows.forEach(row => {
+      // Simple CSV parsing (handles quoted fields with commas)
+      const cols = [];
+      let current = '', inQuotes = false;
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] === '"') { inQuotes = !inQuotes; }
+        else if (row[i] === ',' && !inQuotes) { cols.push(current.trim()); current = ''; }
+        else { current += row[i]; }
       }
-    }
+      cols.push(current.trim());
 
-    function saveLeads(leads) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
-    }
-
-    // ============================================================
-    //  renderDate — display today's date in the header
-    // ============================================================
-    function renderDate() {
-      const d = new Date();
-      const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      document.getElementById('todayDate').textContent = d.toLocaleDateString('en-US', opts);
-    }
-
-    // ============================================================
-    //  renderLeads — rebuild the table body from the leads array
-    //  and update the "New Leads" counter.
-    // ============================================================
-    function renderLeads() {
-      const leads = getLeads();
-      const tbody = document.getElementById('leadsBody');
-      const emptyMsg = document.getElementById('emptyMsg');
-      const countEl = document.getElementById('leadCount');
-
-      // Count only leads with "New" status
-      countEl.textContent = leads.filter(l => l.status === 'New').length;
-
-      // Toggle empty-state message
-      emptyMsg.style.display = leads.length === 0 ? 'block' : 'none';
-
-      // Build table rows
-      tbody.innerHTML = leads.map((lead, i) => `
-        <tr>
-          <td>${escapeHtml(lead.contact)}</td>
-          <td>${escapeHtml(lead.business)}</td>
-          <td>
-            <select class="status-select" data-index="${i}"
-                    onchange="updateStatus(${i}, this.value)">
-              ${['New','Contacted','Interested','Closed'].map(s =>
-                `<option value="${s}" ${lead.status === s ? 'selected' : ''}>${s}</option>`
-              ).join('')}
-            </select>
-          </td>
-          <td>${lead.lastContact}</td>
-          <td><button class="btn-delete" title="Delete lead"
-                      onclick="deleteLead(${i})">&#10005;</button></td>
-        </tr>
-      `).join('');
-    }
-
-    // ============================================================
-    //  updateStatus — change a lead's status and persist it
-    // ============================================================
-    function updateStatus(index, newStatus) {
-      const leads = getLeads();
-      if (leads[index]) {
-        leads[index].status = newStatus;
-        leads[index].lastContact = todayString();
-        saveLeads(leads);
-        renderLeads();
-      }
-    }
-
-    // ============================================================
-    //  deleteLead — remove a lead by index after confirmation
-    // ============================================================
-    function deleteLead(index) {
-      if (!confirm('Delete this lead?')) return;
-      const leads = getLeads();
-      leads.splice(index, 1);
-      saveLeads(leads);
-      renderLeads();
-    }
-
-    // ============================================================
-    //  todayString — returns today as YYYY-MM-DD for "Last Contact"
-    // ============================================================
-    function todayString() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
-    // ============================================================
-    //  escapeHtml — prevent XSS when injecting user-provided text
-    // ============================================================
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // ============================================================
-    //  Form submission — collect fields, add a new lead, re-render
-    // ============================================================
-    document.getElementById('leadForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const lead = {
-        business:    document.getElementById('bizName').value.trim(),
-        contact:     document.getElementById('contactName').value.trim(),
-        email:       document.getElementById('email').value.trim(),
-        phone:       document.getElementById('phone').value.trim(),
-        notes:       document.getElementById('notes').value.trim(),
-        status:      'New',
-        lastContact: todayString()
+      const get = name => {
+        const idx = headers.indexOf(name);
+        return idx !== -1 ? (cols[idx] || '') : '';
       };
 
-      const leads = getLeads();
-      leads.push(lead);
-      saveLeads(leads);
-      renderLeads();
-      this.reset();
+      const biz = get('business') || get('business name') || get('company');
+      const contact = get('contact') || get('contact name') || get('name');
+      if (!biz && !contact) return; // skip empty rows
 
-      // Scroll to the table so the user sees the new row
-      document.querySelector('.table-wrap').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // ============================================================
-    //  "Add Lead" button scrolls to the quick-add form
-    // ============================================================
-    document.getElementById('scrollToForm').addEventListener('click', function () {
-      document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('bizName').focus({ preventScroll: true });
-    });
-
-    // ============================================================
-    //  Sidebar navigation — highlight active link on click
-    // ============================================================
-    document.querySelectorAll('.sidebar nav a').forEach(link => {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector('.sidebar nav a.active')?.classList.remove('active');
-        this.classList.add('active');
-        // Close mobile sidebar after selection
-        document.getElementById('sidebar').classList.remove('open');
-        document.getElementById('sidebarOverlay').classList.remove('show');
+      leads.push({
+        id: uid(),
+        business: biz,
+        contact: contact,
+        email: get('email'),
+        phone: get('phone'),
+        industry: get('industry') || get('category'),
+        notes: get('notes'),
+        mapsLink: get('maps') || get('google maps') || get('maps link'),
+        presence: 'none',
+        hasWebsite: 'no',
+        status: 'Prospect',
+        followUp: '',
+        outreach: [],
+        lastContact: todayStr(),
+        createdAt: todayStr()
       });
+      added++;
     });
 
-    // ============================================================
-    //  Mobile hamburger menu toggle
-    // ============================================================
-    document.getElementById('menuBtn').addEventListener('click', function () {
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('sidebarOverlay').classList.toggle('show');
-    });
-    document.getElementById('sidebarOverlay').addEventListener('click', function () {
-      document.getElementById('sidebar').classList.remove('open');
-      this.classList.remove('show');
-    });
+    save(KEYS.leads, leads);
+    renderAll();
+    toast(`Imported ${added} leads!`);
+    document.getElementById('csvSection').style.display = 'none';
+  };
+  reader.readAsText(file);
+}
 
-    // ============================================================
-    //  Initialise — render date and existing leads on page load
-    // ============================================================
-    renderDate();
-    renderLeads();
-  </script>
+// ================================================================
+//  OUTREACH TEMPLATES — create, list, copy-to-clipboard
+// ================================================================
+function renderTemplates() {
+  const tpls = load(KEYS.templates);
+  const list = document.getElementById('templateList');
+  const empty = document.getElementById('tplEmpty');
+  empty.style.display = tpls.length ? 'none' : 'block';
+
+  list.innerHTML = tpls.map(t => `
+    <div class="template-card">
+      <h4>${esc(t.name)}</h4>
+      ${t.subject ? `<div class="tpl-subject">Subject: ${esc(t.subject)}</div>` : ''}
+      <div class="tpl-body">${esc(t.body)}</div>
+      <div class="template-actions">
+        <button class="btn btn-sm btn-primary" onclick="copyTemplate('${t.id}')">Copy to Clipboard</button>
+        <button class="btn btn-sm btn-outline" onclick="editTemplate('${t.id}')">Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteTemplate('${t.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openTemplateForm() {
+  document.getElementById('templateFormCard').style.display = 'block';
+  document.getElementById('tplFormTitle').textContent = 'New Template';
+  document.getElementById('editTplId').value = '';
+  document.getElementById('templateForm').reset();
+}
+function closeTemplateForm() { document.getElementById('templateFormCard').style.display = 'none'; }
+
+function editTemplate(id) {
+  const t = load(KEYS.templates).find(t => t.id === id);
+  if (!t) return;
+  document.getElementById('templateFormCard').style.display = 'block';
+  document.getElementById('tplFormTitle').textContent = 'Edit Template';
+  document.getElementById('editTplId').value = id;
+  document.getElementById('tpl-name').value = t.name;
+  document.getElementById('tpl-subject').value = t.subject || '';
+  document.getElementById('tpl-body').value = t.body;
+}
+
+document.getElementById('templateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const tpls = load(KEYS.templates);
+  const editId = document.getElementById('editTplId').value;
+  const data = {
+    name: document.getElementById('tpl-name').value.trim(),
+    subject: document.getElementById('tpl-subject').value.trim(),
+    body: document.getElementById('tpl-body').value.trim()
+  };
+
+  if (editId) {
+    const idx = tpls.findIndex(t => t.id === editId);
+    if (idx !== -1) tpls[idx] = { ...tpls[idx], ...data };
+  } else {
+    data.id = uid();
+    tpls.push(data);
+  }
+
+  save(KEYS.templates, tpls);
+  closeTemplateForm();
+  renderTemplates();
+  toast('Template saved!');
+});
+
+/** Copy template body to clipboard, replacing placeholders if possible */
+function copyTemplate(id) {
+  const t = load(KEYS.templates).find(t => t.id === id);
+  if (!t) return;
+  navigator.clipboard.writeText(t.body).then(() => toast('Copied to clipboard!'));
+}
+
+function deleteTemplate(id) {
+  if (!confirm('Delete this template?')) return;
+  save(KEYS.templates, load(KEYS.templates).filter(t => t.id !== id));
+  renderTemplates();
+  toast('Template deleted');
+}
+
+// ================================================================
+//  INVOICING — create, list, view, and print invoices
+// ================================================================
+function renderInvoices() {
+  const invoices = load(KEYS.invoices);
+  const tbody = document.getElementById('invoiceTableBody');
+  const empty = document.getElementById('invEmpty');
+  empty.style.display = invoices.length ? 'none' : 'block';
+
+  tbody.innerHTML = invoices.map((inv, i) => `
+    <tr>
+      <td>#${String(i + 1).padStart(3, '0')}</td>
+      <td>${esc(inv.businessName)}</td>
+      <td>${inv.date}</td>
+      <td>$${(inv.total || 0).toLocaleString()}</td>
+      <td>
+        <select class="status-select" onchange="updateInvoiceStatus('${inv.id}',this.value)">
+          <option value="draft" ${inv.status==='draft'?'selected':''}>Draft</option>
+          <option value="sent" ${inv.status==='sent'?'selected':''}>Sent</option>
+          <option value="paid" ${inv.status==='paid'?'selected':''}>Paid</option>
+        </select>
+      </td>
+      <td>
+        <button class="btn-icon" title="View" onclick="viewInvoice('${inv.id}')">&#128065;</button>
+        <button class="btn-icon danger" title="Delete" onclick="deleteInvoice('${inv.id}')">&#10005;</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openInvoiceForm() {
+  const card = document.getElementById('invoiceFormCard');
+  card.style.display = 'block';
+  document.getElementById('inv-date').value = todayStr();
+
+  // Populate client dropdown from leads
+  const leads = load(KEYS.leads);
+  const sel = document.getElementById('inv-lead');
+  sel.innerHTML = leads.map(l => `<option value="${l.id}">${esc(l.business)} — ${esc(l.contact)}</option>`).join('');
+  if (!leads.length) sel.innerHTML = '<option>No leads available</option>';
+
+  // Start with one line item
+  document.getElementById('invoiceLines').innerHTML = '';
+  addInvoiceLine();
+}
+function closeInvoiceForm() { document.getElementById('invoiceFormCard').style.display = 'none'; }
+
+/** Add a line item row to the invoice form */
+function addInvoiceLine() {
+  const container = document.getElementById('invoiceLines');
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:8px;margin-bottom:6px;align-items:center;';
+  row.innerHTML = `
+    <input type="text" placeholder="Description" class="inv-desc" style="flex:2;padding:6px 10px;border:1px solid var(--gray-200);border-radius:6px;font-size:.84rem;" required>
+    <input type="number" placeholder="Amount" class="inv-amt" style="flex:1;padding:6px 10px;border:1px solid var(--gray-200);border-radius:6px;font-size:.84rem;" min="0" step="0.01" required>
+    <button type="button" class="btn-icon danger" onclick="this.parentElement.remove()" style="font-size:1.1rem;">&times;</button>
+  `;
+  container.appendChild(row);
+}
+
+document.getElementById('invoiceForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const leads = load(KEYS.leads);
+  const invoices = load(KEYS.invoices);
+  const leadId = document.getElementById('inv-lead').value;
+  const lead = leads.find(l => l.id === leadId);
+
+  // Collect line items from form
+  const descs = document.querySelectorAll('.inv-desc');
+  const amts = document.querySelectorAll('.inv-amt');
+  const items = [];
+  descs.forEach((d, i) => {
+    if (d.value.trim()) items.push({ description: d.value.trim(), amount: parseFloat(amts[i].value) || 0 });
+  });
+
+  invoices.push({
+    id: uid(),
+    leadId: leadId,
+    businessName: lead ? lead.business : 'Unknown',
+    contactName: lead ? lead.contact : '',
+    email: lead ? lead.email : '',
+    date: document.getElementById('inv-date').value,
+    items: items,
+    total: items.reduce((s, i) => s + i.amount, 0),
+    status: 'draft'
+  });
+
+  save(KEYS.invoices, invoices);
+  closeInvoiceForm();
+  renderAll();
+  toast('Invoice created!');
+});
+
+function updateInvoiceStatus(id, status) {
+  const invoices = load(KEYS.invoices);
+  const inv = invoices.find(i => i.id === id);
+  if (inv) { inv.status = status; save(KEYS.invoices, invoices); renderAll(); }
+}
+
+function deleteInvoice(id) {
+  if (!confirm('Delete this invoice?')) return;
+  save(KEYS.invoices, load(KEYS.invoices).filter(i => i.id !== id));
+  renderAll();
+  toast('Invoice deleted');
+}
+
+/** View/print a single invoice in a styled preview */
+function viewInvoice(id) {
+  const invoices = load(KEYS.invoices);
+  const inv = invoices.find(i => i.id === id);
+  if (!inv) return;
+  const idx = invoices.indexOf(inv);
+
+  const wrap = document.getElementById('invoicePreviewWrap');
+  wrap.style.display = 'block';
+  wrap.innerHTML = `
+    <div class="invoice-preview">
+      <div class="invoice-header">
+        <div>
+          <h2>INVOICE</h2>
+          <div style="color:var(--gray-400);font-size:.85rem;">#${String(idx + 1).padStart(3, '0')}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:600;">OutreachPro CRM</div>
+          <div style="font-size:.85rem;color:var(--gray-400);">Date: ${inv.date}</div>
+        </div>
+      </div>
+      <div style="margin-bottom:20px;font-size:.9rem;">
+        <strong>Bill To:</strong><br>
+        ${esc(inv.businessName)}<br>
+        ${esc(inv.contactName)}<br>
+        ${inv.email ? esc(inv.email) : ''}
+      </div>
+      <table class="inv-table">
+        <thead><tr><th style="text-align:left;">Description</th><th style="text-align:right;">Amount</th></tr></thead>
+        <tbody>
+          ${inv.items.map(it => `<tr><td>${esc(it.description)}</td><td style="text-align:right;">$${it.amount.toLocaleString()}</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <div class="inv-total">Total: $${(inv.total || 0).toLocaleString()}</div>
+      <div style="margin-top:20px;display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="window.print()">Print</button>
+        <button class="btn" style="background:var(--gray-100);" onclick="document.getElementById('invoicePreviewWrap').style.display='none'">Close</button>
+      </div>
+    </div>`;
+  wrap.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ================================================================
+//  RENDER ALL — called on navigation and data changes
+// ================================================================
+function renderAll() {
+  renderDashboard();
+  renderKanban();
+  renderTemplates();
+  renderInvoices();
+}
+
+// ================================================================
+//  INIT — load everything on page load
+// ================================================================
+renderAll();
+</script>
 
 </body>
 </html>
